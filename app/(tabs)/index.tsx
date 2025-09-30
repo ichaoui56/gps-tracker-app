@@ -5,9 +5,17 @@ import { HelloWave } from '@/components/hello-wave';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { TouchableOpacity } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { Link } from 'expo-router';
+import { useRouter } from 'expo-router';
+import { Text } from '@react-navigation/elements';
+
 
 export default function HomeScreen() {
+
+  const router = useRouter();
+
   return (
     <ParallaxScrollView
       headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
@@ -20,6 +28,18 @@ export default function HomeScreen() {
       <ThemedView style={styles.titleContainer}>
         <ThemedText type="title">Welcome!</ThemedText>
         <HelloWave />
+        <TouchableOpacity
+          style={styles.loginButton}
+          onPress={() => router.push('/login')}
+          activeOpacity={0.8}>
+          <LinearGradient
+            colors={['#0f8fd5', '#0a6ba8']}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+            style={styles.loginButtonGradient}>
+            <Text style={styles.loginButtonText}>🗺️ Go to Login</Text>
+          </LinearGradient>
+        </TouchableOpacity>
       </ThemedView>
       <ThemedView style={styles.stepContainer}>
         <ThemedText type="subtitle">Step 1: Try it</ThemedText>
@@ -79,6 +99,26 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
+  loginButton: {
+    borderRadius: 16,
+    overflow: 'hidden',
+    shadowColor: '#0f8fd5',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 8,
+    marginTop: 20,
+  },
+  loginButtonGradient: {
+    paddingVertical: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  loginButtonText: {
+    color: '#ffffff',
+    fontSize: 16,
+    fontWeight: '700',
+  },
   titleContainer: {
     flexDirection: 'row',
     alignItems: 'center',
